@@ -1,0 +1,423 @@
+/* Ei, computador! Antes de tudo, vamos buscar na internet uma caixa de lápis de cor com letras bem bonitas. */
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&display=swap');
+
+/* --- Nossa Paleta de Cores Mágica --- */
+/* Aqui guardamos nossas cores favoritas em potinhos com nomes fáceis.
+   Assim, em vez de lembrar um código estranho, a gente só fala "me dá a cor azul primária!". */
+:root {
+    --bg-color: #202124; /* Cor do papel de parede do nosso site (um cinza bem escuro) */
+    --primary-color: #8ab4f8;
+    --secondary-color: #e8eaed;
+    --tertiary-color: #9aa0a6;
+    --card-bg-color: #292a2d;
+    --border-color: #3c4043;
+}
+
+/* --- Regra de Ouro para Todas as Peças --- */
+/* O asterisco (*) significa "para TUDO na página".
+   Isso garante que todas as nossas peças de LEGO se encaixem direitinho, sem espaços estranhos. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Para a página inteira, vamos fazer a rolagem ser suave, como descer um tobogã. */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--secondary-color);
+    min-height: 100vh; /* O corpo tem que ser, no mínimo, do tamanho da tela inteira. */
+    position: relative;
+    padding-bottom: 100px; /* Espaço para o rodapé */
+}
+
+/* A parte principal do nosso site, onde fica o conteúdo, não pode ser muito larga para não cansar a vista. */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Todos os links da página serão da nossa cor azul favorita e não terão aquele traço embaixo. */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* Mas quando passamos o mouse em cima de um link, o tracinho aparece! */
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- O Cabeçalho: A Fachada da Nossa Casa --- */
+/* Aqui arrumamos a parte de cima do site, onde fica o título e a caixa de busca. */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem;
+    background-color: var(--card-bg-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* O título principal no cabeçalho. */
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+/* A caixinha que segura a barra de busca e os botões. */
+header div {
+    display: flex;
+    gap: 1rem;
+}
+
+/* A barra onde a gente digita para pesquisar. */
+header input {
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--secondary-color);
+    min-width: 300px;
+}
+
+/* Quando clicamos na barra de busca, ela ganha uma bordinha azul brilhante. */
+header input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+/* Todos os botões do cabeçalho terão essa aparência. */
+.header-button {
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Quando passamos o mouse no botão, ele fica um pouquinho transparente. */
+.header-button:hover {
+    opacity: 0.9;
+}
+
+/* O botão de "Limpar" ou "Ver Todos" terá uma cor diferente para não confundir. */
+#botao-limpar {
+    background-color: var(--border-color);
+    color: var(--secondary-color);
+}
+
+/* Quando a gente clica de verdade no botão, ele afunda um pouquinho, como um botão de verdade! */
+.header-button:active {
+    transform: scale(0.98);
+}
+
+/* --- Seção Sobre Mim --- */
+/* A área de apresentação pessoal no topo da página. */
+.sobre-mim {
+    display: flex; /* Coloca a foto e o texto lado a lado. */
+    align-items: center; /* Alinha os itens verticalmente no centro. */
+    gap: 2rem; /* Cria um espaço entre a foto e o texto. */
+    background-color: var(--card-bg-color);
+    padding: 2rem;
+    margin: 2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Deixa a foto redondinha. */
+    border: 3px solid var(--primary-color); /* Adiciona uma borda azul na foto. */
+    object-fit: cover; /* Garante que a foto não fique distorcida. */
+}
+
+.sobre-mim-texto h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.sobre-mim-texto p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--secondary-color);
+}
+
+
+/* --- A Prateleira de Habilidades --- */
+/* Essa é a prateleira que vai organizar todos os nossos cartões de habilidades.
+   Ela se ajusta sozinha para caber mais cartões ou se a tela diminuir. */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Cada um dos cartões que mostra uma habilidade, como um card de um jogo. */
+.card {
+    background-color: var(--card-bg-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer; /* O mouse vira uma mãozinha quando passa em cima. */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Quando passamos o mouse no cartão, ele levanta um pouquinho e ganha uma sombra, como se estivesse flutuando. */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* O título dentro de cada cartão (o nome da linguagem). */
+.card h2 {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.6rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* O desenhinho (ícone) que fica ao lado do nome da linguagem. */
+.card h2 i {
+    font-size: 1.7rem;
+    margin-right: 10px;
+}
+
+/* O texto normal dentro do cartão. */
+.card p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+    color: var(--tertiary-color);
+}
+
+/* --- O Gráfico de Pizza (mas em formato de barra) --- */
+/* A barra colorida que mostra um resumo de todas as habilidades juntas. */
+.github-graph {
+    display: flex;
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+/* Cada pedacinho colorido da barra. */
+.graph-segment {
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+/* Quando passamos o mouse em um pedacinho, ele fica um pouco mais alto. */
+.graph-segment:hover {
+    transform: scaleY(1.2);
+}
+
+/* A legenda que explica o que cada cor do gráfico significa. */
+.graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+/* A bolinha colorida que fica na legenda. */
+.legend-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+    position: relative;
+    top: 1px;
+}
+
+/* --- A Barra de Nível de Poder --- */
+/* O fundo cinza da barrinha que mostra o quanto sabemos de uma linguagem. */
+.progress-container {
+  width: 100%;
+  background-color: var(--border-color);
+  border-radius: 10px;
+  margin-top: 10px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* A parte colorida da barrinha que enche para mostrar nosso nível. */
+.progress-bar {
+  height: 22px;
+  background-color: var(--primary-color);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--bg-color);
+  font-weight: bold;
+  line-height: 22px;
+  transition: width 0.5s ease-in-out;
+}
+
+/* --- A Estante dos Nossos Troféus (Projetos) --- */
+/* A área onde vamos mostrar todos os projetos legais que fizemos. */
+.projetos-container {
+    margin-top: 3rem;
+}
+
+/* O título "Meus Projetos". */
+.projetos-container h2 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Cada cartão que mostra um projeto. */
+.projeto-card {
+    background-color: var(--card-bg-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* O cartão do projeto também flutua quando passamos o mouse! */
+.projeto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* O nome de cada projeto. */
+.projeto-card h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: var(--secondary-color);
+}
+
+/* A caixinha que guarda os ícones das tecnologias usadas no projeto. */
+.projeto-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+/* Os ícones das tecnologias (JavaScript, Python, etc.) dentro do cartão de projeto. */
+.projeto-tags i {
+    font-size: 2rem; /* Aumenta o tamanho dos ícones */
+}
+
+/* Os links "Ver Código" e "Ver Projeto". */
+.projeto-links a {
+    margin-right: 1rem;
+}
+
+/* --- A Parte Interativa dos Projetos --- */
+/* A área especial dentro de um projeto onde podemos interagir, como no gerador de nomes. */
+.projeto-interativo {
+    background-color: var(--bg-color);
+    padding: 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* A caixinha de texto dentro desses projetos interativos. */
+.projeto-interativo input {
+    flex-grow: 1;
+    padding: 0.7rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: #3c4043;
+    color: var(--secondary-color);
+}
+
+/* O botão dentro desses projetos. */
+.projeto-interativo button {
+    padding: 0.7rem 1rem;
+}
+
+/* --- O Texto da História Secreta --- */
+/* O parágrafo com a história da linguagem que aparece quando a gente clica. */
+.descricao-historica {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--tertiary-color);
+}
+/* O link "Saiba mais" dentro da história. */
+.descricao-historica a {
+    font-weight: 500;
+}
+
+/* --- O Rodapé: A Base da Nossa Casa --- */
+/* A parte de baixo de tudo, com os links para GitHub, Linkedin, etc. */
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: var(--card-bg-color);
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 0;
+}
+
+/* A lista que organiza os links do rodapé. */
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* --- A Mágica do Encolhimento (para Celulares) --- */
+/* Essa regra especial diz: "Se a tela for pequena, como a de um celular...". */
+@media (max-width: 768px) {
+    /* "...o cabeçalho vai empilhar as coisas uma em cima da outra." */
+    header {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    /* "Na tela pequena, a foto fica em cima do texto." */
+    .sobre-mim {
+        flex-direction: column;
+        text-align: center;
+        margin: 1rem;
+    }
+
+    /* "A caixa de busca e os botões também ficam empilhados." */
+    header div {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    /* "A barra de busca vai ocupar a largura toda." */
+    header input {
+        min-width: 100%;
+    }
+
+    /* "E o conteúdo principal vai ter menos espaço nas laterais." */
+    main {
+        padding: 1rem;
+    }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- A "cabeça" da nossa calculadora -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link para o livro de estilos SÓ da calculadora -->
+    <link rel="stylesheet" href="style.css">
+    <title>Calculadora de IMC</title>
+</head>
+<body>
+    <!-- O corpo da nossa página -->
+    <main class="container">
+        <!-- A caixa principal da calculadora -->
+        <div class="calculator">
+            <h1>Calculadora de IMC</h1>
+            <!-- A caixinha para digitar o peso -->
+            <div class="input-group">
+                <label for="weight">Peso (kg)</label>
+                <input type="number" id="weight" placeholder="Ex: 70">
+            </div>
+            <!-- A caixinha para digitar a altura -->
+            <div class="input-group">
+                <label for="height">Altura (m)</label>
+                <input type="number" id="height" placeholder="Ex: 1.75">
+            </div>
+            <!-- O botão para fazer a mágica acontecer -->
+            <button id="calculate-btn">Calcular</button>
+            <!-- A área de resultado, que começa escondida com uma capa de invisibilidade ('hidden') -->
+            <div id="result-container" class="hidden">
+                <p>Seu IMC é:</p>
+                <p id="imc-value"></p>
+                <p id="imc-status"></p>
+            </div>
+        </div>
+    </main>
+    <!-- Link para o cérebro SÓ da calculadora -->
+    <script src="script.js"></script>
+</body>
+</html>

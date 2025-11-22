@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- A "cabeça" da nossa página, onde ficam as informações secretas para o navegador -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link para a caixa de figurinhas (ícones) que pegamos da internet -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.15.1/devicon.min.css">
+    <!-- Link para nosso livro de instruções de estilo (o CSS) -->
+    <link rel="stylesheet" href="style.css">
+    <title>Meu Caminho Dev</title>
+</head>
+<body>
+    <!-- O cabeçalho, a parte de cima do site -->
+    <header>
+        <h1>Meu caminho ao FullStack</h1>
+        <!-- A caixinha com a barra de busca e os botões -->
+        <div>
+            <input type="text" placeholder="Digite uma linguagem de programação">
+            <button class="header-button" id="botao-busca" onclick="iniciarBusca()">Buscar</button>
+            <button class="header-button" id="botao-limpar" onclick="limparBusca()">Ver Todos</button>
+        </div>
+    </header>
+
+    <!-- A seção "Sobre Mim" para se apresentar -->
+    <section class="sobre-mim">
+        <img src="https://github.com/IsaacAsaf.png" alt="Foto de Isaac Asaf" class="profile-pic">
+        <div class="sobre-mim-texto">
+            <h2>Olá, eu sou o Isaac Asaf! 👋</h2>
+            <p>
+                Um entusiasta de tecnologia e estudante de desenvolvimento FullStack, apaixonado por resolver problemas e criar interfaces intuitivas. Atualmente, estou focado em aprofundar meus conhecimentos em JavaScript e Python, buscando minha primeira oportunidade para colaborar em projetos desafiadores e crescer profissionalmente.
+            </p>
+        </div>
+    </section>
+
+    <!-- O conteúdo principal do site -->
+    <main>
+        <!-- A seção com os cartões de habilidades -->
+        <section class="card-container">
+            <article class="card">
+                <h2>Resumo de Habilidades</h2>
+                <div class="github-graph">
+                    <div class="graph-segment" style="width: 34%; background-color: #e34c26;" title="HTML & CSS: 34%"></div>
+                    <div class="graph-segment" style="width: 26%; background-color: #F05032;" title="Git: 26%"></div>
+                    <div class="graph-segment" style="width: 25%; background-color: #f1e05a;" title="JavaScript: 25%"></div>
+                    <div class="graph-segment" style="width: 15%; background-color: #3572A5;" title="Python: 15%"></div>
+                </div>
+                <div class="graph-legend">
+                    <span><span class="legend-color" style="background-color: #e34c26;"></span> HTML & CSS</span>
+                    <span><span class="legend-color" style="background-color: #f1e05a;"></span> JavaScript</span>
+                    <span><span class="legend-color" style="background-color: #F05032;"></span> Git</span>
+                    <span><span class="legend-color" style="background-color: #3572A5;"></span> Python</span>
+                </div>
+            </article>
+
+           <article class="card" onclick="mostrarDetalhes(this)">
+                <h2><i class="devicon-javascript-plain colored"></i> JavaScript</h2>
+                <p>Nível Intermediário</p>
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 65%;">65%</div>
+                </div>
+           </article>
+           <article class="card" onclick="mostrarDetalhes(this)">
+                <h2><i class="devicon-html5-plain colored"></i><i class="devicon-css3-plain colored"></i> HTML & CSS</h2>
+                <p>Nível Avançado</p>
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 90%;">90%</div>
+                </div>
+           </article>
+           <article class="card" onclick="mostrarDetalhes(this)">
+                <h2><i class="devicon-python-plain colored"></i> Python</h2>
+                <p>Nível Iniciante</p>
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 40%;">40%</div>
+                </div>
+           </article>
+           <article class="card" onclick="mostrarDetalhes(this)">
+                <h2><i class="devicon-git-plain colored"></i> Git</h2>
+                <p>Nível Intermediário</p>
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: 70%;">70%</div>
+                </div>
+           </article>
+        </section>
+
+        <!-- A seção com os nossos projetos (nossos troféus!) -->
+        <section class="projetos-container">
+            <h2>Meus Projetos</h2>
+    
+            <!-- O primeiro projeto: Calculadora de IMC -->
+            <article class="projeto-card">
+                <h3>Calculadora de IMC</h3>
+                <p>Uma calculadora interativa para medir o Índice de Massa Corporal. Este projeto foi construído com HTML, CSS e JavaScript puro, com foco na prática de manipulação do DOM e lógica de programação.</p>
+                <p class="feito-com"><strong>Feito com:</strong></p>
+                <div class="projeto-tags">
+                    <span data-tech="javascript">JavaScript</span>
+                    <span data-tech="html5">HTML5</span>
+                    <span data-tech="css3">CSS3</span>
+                </div>
+                <div class="projeto-links">
+                    <a href="https://github.com/IsaacAsaf" target="_blank" rel="noopener noreferrer">Ver Código</a>
+                    <a href="calculadora-imc/index.html" target="_blank" rel="noopener noreferrer">Ver Projeto Online</a>
+                </div>
+            </article>
+
+            <!-- O segundo projeto: Gerador de Nomes (que fala com o Python) -->
+            <article class="projeto-card">
+                <h3>Gerador de Nomes de Usuário</h3>
+                <p>Um projeto que conecta o front-end a um back-end Python (Flask). Digite uma palavra-chave para gerar um nome de usuário único.</p>
+                <div class="projeto-interativo">
+                    <input type="text" id="palavra-chave-input" placeholder="Digite uma palavra...">
+                    <button onclick="gerarNomeDeUsuario()">Gerar</button>
+                    <p id="resultado-nome-usuario"></p>
+                </div>
+                <p class="feito-com"><strong>Feito com:</strong></p>
+                <div class="projeto-tags">
+                    <span data-tech="python">Python</span>
+                    <span data-tech="javascript">JavaScript</span>
+                    <span data-tech="html5">HTML5</span>
+                </div>
+                <div class="projeto-links">
+                    <a href="https://github.com/IsaacAsaf" target="_blank" rel="noopener noreferrer">Ver Código</a>
+                    <!-- Não há link de "Ver Projeto", pois ele já está aqui! -->
+                </div>
+            </article>
+
+            <!-- O terceiro projeto: Conversor de Moedas -->
+            <article class="projeto-card">
+                <h3>Conversor de Moedas</h3>
+                <p>Uma aplicação FullStack que utiliza um back-end em Python/Flask para realizar a conversão de moedas com taxas pré-definidas.</p>
+                <div class="projeto-interativo">
+                    <input type="number" id="valor-moeda" placeholder="100">
+                    <select id="moeda-origem">
+                        <option value="BRL">BRL</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                    </select>
+                    <span>para</span>
+                    <select id="moeda-destino">
+                        <option value="USD">USD</option>
+                        <option value="BRL">BRL</option>
+                        <option value="EUR">EUR</option>
+                    </select>
+                    <button onclick="realizarConversao()">Converter</button>
+                    <p id="resultado-conversao"></p>
+                </div>
+                <p class="feito-com"><strong>Feito com:</strong></p>
+                <div class="projeto-tags">
+                    <span data-tech="python">Python</span>
+                    <span data-tech="javascript">JavaScript</span>
+                </div>
+                <div class="projeto-links">
+                    <a href="https://github.com/IsaacAsaf" target="_blank" rel="noopener noreferrer">Ver Código</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- O rodapé, a parte de baixo do site com nossos links sociais -->
+    <footer class="footer">
+        <ul class="footer-links">
+            <li>
+                <a href="https://github.com/IsaacAsaf">GitHub</a>
+            </li>
+            <li>
+                <a href="https://www.linkedin.com/in/isaac-asaf-4ba20b379/">Linkedin</a>
+            </li>
+            <li>
+                <a href="https://instagram.com.br/zaquinnxz">Instagram</a>
+            </li>
+
+        </ul>    
+    </footer>
+    <!-- Link para o nosso cérebro (o JavaScript) que faz tudo funcionar. Ele fica no final para a página carregar mais rápido. -->
+    <script src="script.js"></script>
+</body>
+</html>

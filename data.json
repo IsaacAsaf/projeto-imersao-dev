@@ -1,0 +1,19 @@
+
+{
+    "javascript": {
+        "historia": "Criado em 10 dias por Brendan Eich em 1995, o JavaScript (originalmente 'Mocha') tornou-se a linguagem padrão para interatividade na web.",
+        "link": "https://pt.wikipedia.org/wiki/JavaScript"
+    },
+    "html & css": {
+        "historia": "O HTML foi criado por Tim Berners-Lee em 1991. O CSS surgiu em 1996, proposto por Håkon Wium Lie, para separar o estilo do conteúdo e permitir designs mais ricos.",
+        "link": "https://pt.wikipedia.org/wiki/HTML5"
+    },
+    "python": {
+        "historia": "Lançado por Guido van Rossum em 1991, o Python foi projetado com foco na legibilidade e simplicidade. Seu nome é uma homenagem ao grupo de comédia britânico Monty Python.",
+        "link": "https://pt.wikipedia.org/wiki/Python"
+    },
+    "git": {
+        "historia": "Criado por Linus Torvalds em 2005 para o desenvolvimento do kernel do Linux, o Git se tornou o sistema de controle de versão distribuído mais popular do mundo.",
+        "link": "https://pt.wikipedia.org/wiki/Git"
+    }
+}
